@@ -1,0 +1,478 @@
+/* ============================================
+   LUNA COMMUNITY — qb-hud (sade & RP odaklı · Luna Brand Kit)
+   CDN yok · sistem fontu · inline SVG ikonlar · vurgu: mavi #7aa2f7
+   ============================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    /* Stat renkleri (canlı ama yumuşak) */
+    --health:      #5fd39a;
+    --health-low:  #f4677a;
+    --armor:       #6fb6e8;
+    --hunger:      #e8a85c;
+    --hunger-low:  #f4677a;
+    --thirst:      #5fc8d6;
+    --thirst-low:  #f4677a;
+    --stress:      #d48bac;
+    --oxygen:      #9fb0c0;
+    --engine-good: #5fd39a;
+    --engine-mid:  #e8c45a;
+    --engine-bad:  #f4677a;
+    --nitro:       #e8c45a;
+    --voice:       #d6dde4;
+    --voice-talking: #e8cf78;
+    --voice-radio: #ef8f8f;
+
+    --danger:  #f4677a;
+    --accent:  #7aa2f7;        /* premium altın, vurgu */
+    --accent-2:#9bb8ff;
+    --money-green: #5fd39a;
+    --money-red:   #f4677a;
+
+    --text:     #eef1f4;
+    --text-dim: #95a0ab;
+
+    --bar-bg:  rgba(255, 255, 255, 0.10);
+    --bar-h:   6px;
+    --bar-w:   128px;
+    --glass:   rgba(16, 20, 26, 0.40);
+    --glass-2: rgba(10, 13, 18, 0.30);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --shadow:  0 1px 3px rgba(0, 0, 0, 0.85);
+
+    --font: 'Segoe UI', system-ui, -apple-system, 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    font-family: var(--font);
+    color: var(--text);
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Ortak ikon stili: stroke = currentColor, ebatlar element bazlı */
+.ico {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    width: 1em;
+    height: 1em;
+    display: block;
+}
+
+/* ============================================
+   ÜST SOL: SAAT / SUNUCU
+   ============================================ */
+#info-bar {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 100;
+}
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: var(--shadow);
+    letter-spacing: 0.3px;
+    font-variant-numeric: tabular-nums;
+}
+.info-item .ico { font-size: 14px; color: var(--accent); opacity: 0.9; }
+#server-name { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ============================================
+   ÜST SAĞ: PARA
+   ============================================ */
+#money-container {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+.money-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    animation: slideInRight 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.money-row .ico { font-size: 15px; color: var(--text-dim); }
+.money-value {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-shadow: var(--shadow);
+    font-variant-numeric: tabular-nums;
+}
+#money-cash .money-value { color: #fff; }
+#money-bank .money-value { color: var(--money-green); }
+.money-change {
+    font-size: 14px;
+    font-weight: 600;
+    text-shadow: var(--shadow);
+    animation: slideInRight 0.3s ease forwards;
+    font-variant-numeric: tabular-nums;
+}
+.money-change.plus  { color: var(--money-green); }
+.money-change.minus { color: var(--money-red); }
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(14px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================
+   ÜST ORTA: PUSULA
+   ============================================ */
+#compass-container {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.compass-wrapper {
+    position: relative;
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.compass-degrees {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 1px;
+    text-shadow: var(--shadow);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 1px;
+}
+.compass-pointer {
+    width: 0; height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--accent);
+    margin-bottom: 2px;
+}
+.compass-strip {
+    width: 100%;
+    height: 22px;
+    overflow: hidden;
+    position: relative;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.compass-strip svg { width: 100%; height: 22px; display: block; }
+.street-info {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 300px;
+}
+.street-name  { font-size: 12px; font-weight: 600; color: #fff; text-shadow: var(--shadow); white-space: nowrap; }
+.street-sep   { color: var(--accent); font-size: 12px; }
+.street-cross { font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, 0.6); text-shadow: var(--shadow); white-space: nowrap; }
+
+/* ============================================
+   SOL ALT: DURUM BARLARI (ince çizgi)
+   ============================================ */
+#status-container {
+    position: absolute;
+    left: 22px;
+    bottom: 24px;           /* sol alt köşe (minimap kaldırıldı) */
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 18px;
+    opacity: 1;
+    transition: opacity 0.35s ease, max-height 0.35s ease, margin 0.35s ease;
+    overflow: hidden;
+    max-height: 18px;
+}
+.status-bar.hidden { opacity: 0; max-height: 0; margin-top: -7px; pointer-events: none; }
+
+.bar-icon {
+    font-size: 14px;
+    color: #fff;
+    opacity: 0.92;
+    flex-shrink: 0;
+    filter: drop-shadow(var(--shadow));
+    transition: color 0.3s;
+}
+.bar-track {
+    width: var(--bar-w);
+    height: var(--bar-h);
+    background: var(--bar-bg);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.bar-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 2px;
+    transition: width 0.3s ease, background 0.3s;
+}
+
+/* Stat renkleri (soluk) */
+.bar-fill[data-color="voice"]  { background: var(--voice); }
+.bar-fill[data-color="health"] { background: var(--health); }
+.bar-fill[data-color="health"].low { background: var(--health-low); }
+.bar-fill[data-color="armor"]  { background: var(--armor); }
+.bar-fill[data-color="hunger"] { background: var(--hunger); }
+.bar-fill[data-color="hunger"].low { background: var(--hunger-low); }
+.bar-fill[data-color="thirst"] { background: var(--thirst); }
+.bar-fill[data-color="thirst"].low { background: var(--thirst-low); }
+.bar-fill[data-color="stress"] { background: var(--stress); }
+.bar-fill[data-color="oxygen"] { background: var(--oxygen); }
+.bar-fill[data-color="engine"] { background: var(--engine-good); }
+.bar-fill[data-color="engine"].mid { background: var(--engine-mid); }
+.bar-fill[data-color="engine"].bad { background: var(--engine-bad); }
+.bar-fill[data-color="nitro"]  { background: var(--nitro); }
+
+.bar-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.55);
+    text-shadow: var(--shadow);
+    min-width: 44px;
+    letter-spacing: 0.3px;
+}
+
+.status-icons {
+    display: flex;
+    gap: 8px;
+    margin-top: 3px;
+    flex-wrap: wrap;
+}
+.status-icon {
+    font-size: 13px;
+    color: var(--text-dim);
+    filter: drop-shadow(var(--shadow));
+}
+#icon-armed     { color: var(--nitro); }
+#icon-parachute { color: var(--thirst); }
+#icon-harness   { color: #b48fd0; }
+#icon-cruise    { color: var(--accent); }
+#icon-dev       { color: var(--money-green); }
+
+/* ============================================
+   SAĞ ALT: ARAÇ
+   ============================================ */
+#vehicle-container {
+    position: absolute;
+    right: 32px;
+    bottom: 30px;
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+}
+.vehicle-gauges {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 150px;
+    margin-bottom: 6px;
+}
+.gauge-item { display: flex; align-items: center; gap: 9px; }
+.gauge-icon { font-size: 13px; color: rgba(255, 255, 255, 0.85); flex-shrink: 0; filter: drop-shadow(var(--shadow)); }
+.gauge-bar-track {
+    flex: 1;
+    height: var(--bar-h);
+    background: var(--bar-bg);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.gauge-bar-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 2px;
+    transition: width 0.4s ease, background 0.3s;
+}
+.gauge-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    min-width: 38px;
+    text-align: right;
+    text-shadow: var(--shadow);
+    font-variant-numeric: tabular-nums;
+}
+
+.speed-display { display: flex; align-items: baseline; gap: 4px; }
+.speed-value {
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 0.9;
+    color: #fff;
+    letter-spacing: -1px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    min-width: 70px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.speed-unit { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 1px; text-shadow: var(--shadow); }
+
+#seatbelt-icon { color: var(--danger); }
+.seatbelt-on #seatbelt-icon { color: var(--money-green); }
+
+/* ============================================
+   MINIMAP ÇERÇEVESİ (dairesel)
+   ============================================ */
+#minimap-frame { display: none; }
+
+/* ============================================
+   DÜŞÜK DURUM — çok hafif nabız (yalnızca kritik)
+   ============================================ */
+.pulse-warn { animation: pulse-soft 1.8s ease-in-out infinite; }
+@keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.55; }
+}
+
+/* ============================================
+   AYARLAR MENÜSÜ
+   ============================================ */
+#settings-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+}
+#settings-menu {
+    width: 440px; max-height: 76vh;
+    background: rgba(18, 19, 22, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+.settings-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.settings-title { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: 1px; color: var(--accent); }
+.settings-title .ico { font-size: 17px; }
+.settings-close { display: flex; background: none; border: none; color: var(--text-dim); cursor: pointer; transition: 0.2s; }
+.settings-close .ico { font-size: 18px; }
+.settings-close:hover { color: var(--danger); }
+.settings-body { padding: 18px 22px; overflow-y: auto; flex: 1; }
+.settings-body::-webkit-scrollbar { width: 4px; }
+.settings-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 2px; }
+.settings-section { margin-bottom: 20px; }
+.section-title { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; }
+
+.toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 2px; cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label { font-size: 13.5px; color: var(--text); }
+.toggle-row input[type="checkbox"] { display: none; }
+.switch {
+    width: 38px; height: 20px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    position: relative; transition: 0.25s; flex-shrink: 0;
+}
+.switch::after {
+    content: ''; position: absolute;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #777; top: 3px; left: 3px; transition: 0.25s;
+}
+.toggle-row input:checked ~ .switch { background: var(--accent); }
+.toggle-row input:checked ~ .switch::after { left: 21px; background: #fff; }
+
+.setting-row { display: flex; gap: 10px; padding: 4px 0; }
+.setting-btn {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    color: var(--text); font-family: var(--font); font-size: 13px;
+    cursor: pointer; transition: 0.2s;
+}
+.setting-btn .ico { font-size: 15px; }
+.setting-btn:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--accent); }
+.setting-btn.danger:hover { background: rgba(229, 112, 122, 0.12); border-color: var(--danger); }
+
+/* ============================================================
+   PREMIUM CİLA  (KUTU/ARKA PLAN YOK — floating; siyah panel sorunu çözüldü)
+   Sadece bar/hız/renk iyileştirmeleri; öğeler oyunun üstünde serbest durur.
+   ============================================================ */
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* para: banka glow */
+.money-value { font-size: 18px; }
+#money-bank .money-value { text-shadow: 0 0 14px rgba(95,211,154,.35), var(--shadow); }
+
+/* pusula: parlak işaretçi */
+.compass-pointer { border-top-color: var(--accent); filter: drop-shadow(0 0 5px rgba(122,162,247,.6)); }
+
+/* durum barları: ferah aralık + parlak track (kutu YOK) */
+.status-bar { height: 22px; max-height: 22px; gap: 11px; }
+.status-bar.hidden { max-height: 0; margin-top: -9px; }
+.bar-icon { font-size: 15px; }
+.bar-track { width: var(--bar-w); height: 7px; border-radius: 4px; background: rgba(255,255,255,.14); box-shadow: inset 0 1px 3px rgba(0,0,0,.5); }
+.bar-fill { border-radius: 4px; position: relative; overflow: hidden; transition: width .35s cubic-bezier(.4,0,.2,1), background .3s; }
+.bar-fill::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 50%; background: linear-gradient(rgba(255,255,255,.28), transparent); }
+.bar-label { color: rgba(255,255,255,.62); font-weight: 600; }
+
+/* araç: dijital hız + mavi gauge (kutu YOK) */
+.gauge-bar-track { height: 7px; border-radius: 4px; }
+.gauge-bar-fill { border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.speed-value { font-size: 52px; letter-spacing: -2px; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 0 30px rgba(122,162,247,.18); }
+#seatbelt-icon { filter: drop-shadow(0 0 5px rgba(244,103,122,.45)); }
+.seatbelt-on #seatbelt-icon { filter: drop-shadow(0 0 6px rgba(95,211,154,.55)); }
+
+/* ayarlar menüsü premium (bu bir MODAL — arka planı kalır, doğru) */
+#settings-menu {
+    background: radial-gradient(700px 300px at 50% -12%, rgba(122,162,247,.06), transparent 60%), rgba(16,18,22,.97);
+    border-color: var(--glass-border);
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.setting-btn { transition: all .16s cubic-bezier(.4,0,.2,1); }
+.setting-btn:hover { background: rgba(122,162,247,.12); border-color: var(--accent); transform: translateY(-1px); }
+.toggle-row input:checked ~ .switch { background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 10px rgba(122,162,247,.4); }
+
+/* ============================================
+   DÜŞÜK ÇÖZÜNÜRLÜK
+   ============================================ */
+@media screen and (max-width: 1366px) {
+    #status-container { left: 18px; bottom: 20px; }
+    :root { --bar-w: 100px; }
+    .speed-value { font-size: 38px; }
+    #vehicle-container { right: 20px; bottom: 22px; }
+}
